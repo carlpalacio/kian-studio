@@ -441,8 +441,7 @@ window.PROJECTS = [
       { src: "assets/img/projects/the-one-app/coaching-1600.jpg", small: "assets/img/projects/the-one-app/coaching-800.jpg", alt: "A coach building a workout plan and sending it to a group with a message, and an athlete with a meal plan to accept and the day\u2019s workout to log", caption: "Plans from coach to athlete", w: 1600, h: 1000, art: true },
       { src: "assets/img/projects/the-one-app/training-1600.jpg", small: "assets/img/projects/the-one-app/training-800.jpg", alt: "The rest timer between sets, the recovery plan after a workout, and the day\u2019s food against a calorie target", caption: "Train, recover, eat", w: 1600, h: 1000, art: true },
       { src: "assets/img/projects/the-one-app/friends-1600.jpg", small: "assets/img/projects/the-one-app/friends-800.jpg", alt: "Friends ranked by today\u2019s load, what a friend can see, and the list of challenges", caption: "Friends and challenges", w: 1600, h: 1000, art: true },
-      { src: "assets/img/projects/the-one-app/plan-1600.webp", small: "assets/img/projects/the-one-app/plan-800.webp", alt: "Weekly planner screens for editing and adding routines", caption: "The week planner", w: 1600, h: 900, art: true },
-      { src: "assets/img/projects/the-one-app/trends-1600.webp", small: "assets/img/projects/the-one-app/trends-800.webp", alt: "Recovery trend chart and muscle balance ratios over the last 30 days", caption: "Trends and muscle balance", w: 1600, h: 900, art: true },
+      { src: "assets/img/projects/the-one-app/trends-1600.webp", small: "assets/img/projects/the-one-app/trends-800.webp", alt: "Recovery over 90 days and muscle balance ratios over the last 30 days", caption: "Trends and muscle balance", w: 1600, h: 900, art: true },
     ],
   },
 ];
