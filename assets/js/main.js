@@ -251,8 +251,15 @@
     return '<a class="mcard" href="' + projectUrl(p) + '"' + (o.drag ? ' draggable="false"' : "") + ">" +
       '<div class="mcard__pic' + (isPortrait(cover) ? " mcard__pic--phone" : "") + '" style="--accent:' + esc(p.accent || "#e9dfcf") + '">' +
       '<div class="mcard__shot">' + img(cover, { decorative: true, sizes: o.sizes || "(min-width: 760px) 46vw, 92vw", eager: o.eager }) + "</div></div>" +
-      '<h3 class="h3 mcard__title">' + esc(p.title) + '</h3><p class="mcard__line">' + esc(p.line) + "</p></a>";
+      '<h3 class="h3 mcard__title">' + esc(p.title) + '</h3><p class="mcard__line">' + esc(p.line) + "</p>" +
+      ((p.tags || []).length && !o.noTags ? '<ul class="mcard__tags">' + p.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+      "</a>";
   }
+  // Who a client project was built for: its real name only once the client has approved it (clientName), else
+  // a description ("A mall group").
+  function clientOf(p) { return (p.clientName || "").trim() || p.forWho; }
+  // A client's own address (clientLink) shows only once they can be named; until then only `link`, if any.
+  function linkOf(p) { return ((p.clientName || "").trim() && p.clientLink) || p.link || ""; }
   function cards(list) {
     return '<ul class="cards">' + list.map(function (p) { return "<li data-reveal>" + mediaCard(p) + "</li>"; }).join("") + "</ul>";
   }
@@ -334,7 +341,7 @@
     }
     var reel = clients.concat(own).map(function (p, i) {
       return '<li class="reel__item" data-group="' + (p.forClient ? "clients" : "own") + '">' +
-        mediaCard(p, { drag: true, eager: i < 2, sizes: "(min-width: 1100px) 31vw, (min-width: 760px) 44vw, 84vw" }) + "</li>";
+        mediaCard(p, { drag: true, noTags: true, eager: i < 2, sizes: "(min-width: 1100px) 31vw, (min-width: 760px) 44vw, 84vw" }) + "</li>";
     }).join("");
     var work = '<section class="band band--dark" id="work" aria-labelledby="work-title"><div class="wrap"><div class="shead">' +
       swap("h2", "h2", "title", ' id="work-title" aria-label="' + G.clients.title + " and " + lc(G.own.title) + '" data-reveal') +
@@ -379,7 +386,7 @@
     var cover = images[0];
     var said = sentences(p.summary);
 
-    var facts = [["For", p.forClient ? p.forWho : "Our own product"], ["Status", p.status], ["Built with", p.builtWith], ["Works on", p.worksOn]]
+    var facts = [["For", p.forClient ? clientOf(p) : "Our own product"], ["Status", p.status], ["Built with", p.builtWith], ["Works on", p.worksOn]]
       .filter(function (kv) { return kv[1]; })
       .map(function (kv) { return '<div><dt class="label">' + kv[0] + "</dt><dd>" + esc(kv[1]) + "</dd></div>"; }).join("");
     var head = pageHead({
@@ -390,7 +397,8 @@
       line: esc((said[0] || "").trim()),
       after: (said.length > 1 ? '<p class="page-head__more" data-reveal>' + esc(said.slice(1).join("").trim()) + "</p>" : "") +
         '<dl class="facts" data-reveal>' + facts + "</dl>" +
-        (p.link ? '<div class="btns page-head__btns" data-reveal><a class="btn btn--dark" href="' + esc(p.link) + '" target="_blank" rel="noopener">Visit ' + esc(domain(p.link)) + " " + ICON.arrow + "</a></div>" : ""),
+        ((p.tags || []).length ? '<ul class="tags project-tags" data-reveal>' + p.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" : "") +
+        (linkOf(p) ? '<div class="btns page-head__btns" data-reveal><a class="btn btn--dark" href="' + esc(linkOf(p)) + '" target="_blank" rel="noopener">Visit ' + esc(domain(linkOf(p))) + " " + ICON.arrow + "</a></div>" : ""),
     });
 
     var coverHtml = !cover ? "" : isPortrait(cover)

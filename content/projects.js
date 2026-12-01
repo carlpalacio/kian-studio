@@ -10,7 +10,10 @@
     forClient  true for work built for a client (shown under "Built for clients"); leave it out for our own products
     title      the product's name
     line       one short line for its card ("Supplier payments for a retail group")
-    forWho     clients only: who it was built for, shown on the project page only
+    forWho     clients only: who it was built for, described, never named ("A mall group"). Shown on the project page
+    clientName clients only: the client's real name, shown instead of forWho. Leave it "" until the client has said
+               yes to being named (their logo stays off the site until then too)
+    tags       three or four short words for the card ("POS", "Inventory", "Hospitality", "Finance")
     status     "In daily use", "Live" or "Launching soon"
     builtWith  what it's built with (leave out if unknown)
     worksOn    where it runs (leave out if unknown)
@@ -21,6 +24,8 @@
     sections   "What it does": each has a heading, two lines of text and a few points
     results    real outcomes only, once there are some; leave [] to hide "Results"
     link       its live address, or "" for none
+    clientLink clients only: an address that would show who the client is. Its button shows only once clientName
+               is filled in
     note       small print over its screens (for example that they use made-up demo data)
     images     the first is the cover, the rest show under "Screens", each with a short caption.
                Each image: { src, small (optional ~800px copy), alt, caption, w, h }. w and h are the real pixel
@@ -33,54 +38,61 @@ window.PROJECTS = [
     slug: "middleware",
     forClient: true,
     title: "Middleware",
-    line: "Supplier payments for a retail group",
+    line: "Supplier payments and bank files for a retail group",
     forWho: "A retail group",
-    status: "In daily use",
+    clientName: "",
+    tags: ["Finance", "Payables", "Banking", "Retail"],
+    status: "Live",
     builtWith: "Python, SQLite, JavaScript",
     worksOn: "Phones, tablets & laptops",
     accent: "#9aeb83",
     hero: true,
     summary:
-      "Supplier payments, kept in order. Middleware tracks what a retail group owes every supplier, from the purchase to the bank payment and its receipt.",
+      "Supplier payments, from the bill to the bank file. Middleware tracks what a retail group owes every supplier, gives each paying bank its own log-ins, and fills in the bank’s own upload file so nobody types it by hand.",
     sections: [
       {
-        heading: "Every peso owed, in one place",
-        body: "Every supplier shows its priority, what is owed, what has been paid, and when and how. The bank sees high-priority suppliers first.",
+        heading: "From the bill to the receipt",
+        body: "Every supplier shows what is owed, what has been paid, and when and how. Payables go to the bank within a weekly budget, and a checker confirms each payment against its receipt.",
         points: [
-          "Suppliers with priority, contact and payment details",
-          "Purchases and orders with 30, 60 or 90-day terms, or a custom term",
-          "Sort by priority, due date or amount",
-          "Amounts kept exact to the centavo",
-        ],
-      },
-      {
-        heading: "Pay, upload, confirm",
-        body: "The bank sees what is overdue, due within 7 days and due later, pays, and uploads the receipts. A checker confirms each payment or sends it back with a reason.",
-        points: [
-          "Upload several receipts at once, PDFs or photos",
-          "Receipts open right on the page, with a download button",
+          "Suppliers with priority, terms and payment details",
+          "A budget that carries leftovers forward, with every deduction explained",
           "No confirmation without a receipt, and no receipt is ever deleted",
-          "Undo a confirmation, with a reason",
+          "Every open tab updates the moment something changes",
         ],
       },
       {
-        heading: "Live for everyone",
-        body: "Every open tab updates the moment someone changes something, with no refresh. The CEO’s charts show where the money goes.",
+        heading: "Each bank in its own space",
+        body: "Every paying bank gets its own log-ins and sees only its own stores, payments and files. The store on a payable decides which bank pays it.",
         points: [
-          "Notifications and pop-ups inside the app",
-          "Nobody can pay or confirm from old details",
-          "CEO charts: owed by priority, top suppliers, spending over time",
-          "A log-in for each person, paused for a minute after five wrong tries",
+          "One log-in per person, each bank account tied to one bank",
+          "A bank never sees another bank’s payments, stores or people",
+          "Banks see only what they were sent: who to pay, how much and where",
+          "A log of every log-in, file and change",
+        ],
+      },
+      {
+        heading: "The bank’s file, filled in",
+        body: "Tick the payments and Middleware writes them into the bank’s own upload template: same sheet, headers and formats. A preview shows each file as it will be, and what to fix first.",
+        points: [
+          "The right template for each payment, same-bank or other-bank",
+          "Flags a missing SWIFT code or store account, with a Fix button",
+          "Swaps letters the bank won’t take and lists every change",
+          "Every file kept, to view or download again",
         ],
       },
     ],
     results: [],
-    link: "https://middleware.onsiteph.com",
-    note: "All screens use made-up demo data. The suppliers, amounts and receipts are not the client’s.",
+    // No public link: the live address still runs the demo log-in, which lists the client's staff by first name.
+    link: "",
+    clientLink: "https://middleware.onsiteph.com",
+    note: "All screens use made-up demo data. The suppliers, stores, people, amounts and account numbers are not the client’s.",
     images: [
-      { src: "assets/img/projects/middleware/insights-1600.jpg", small: "assets/img/projects/middleware/insights-800.jpg", alt: "Middleware’s Insights for the owner: what is still owed by priority and which suppliers are owed the most", w: 1600, h: 1000 },
-      { src: "assets/img/projects/middleware/mobile-780.jpg", alt: "The bank’s to-pay list on a phone", caption: "To pay, on the bank’s phone", w: 780, h: 1688 },
-      { src: "assets/img/projects/middleware/overview-1600.jpg", small: "assets/img/projects/middleware/overview-800.jpg", alt: "The overview: every supplier’s payables, what has been paid and what is due", caption: "Every supplier’s payables", w: 1600, h: 1000 },
+      { src: "assets/img/projects/middleware/bank-file-1600.jpg", small: "assets/img/projects/middleware/bank-file-800.jpg", alt: "A bank’s upload files previewed before they are made, each one in the bank template’s own columns and filled in from the payables", w: 1600, h: 1000 },
+      { src: "assets/img/projects/middleware/phone-780.jpg", alt: "A bank’s to-pay list on a phone, with the bank’s badge at the top and the store each payment comes from", caption: "To pay, on the bank’s phone", w: 780, h: 1688 },
+      { src: "assets/img/projects/middleware/bank-files-1600.jpg", small: "assets/img/projects/middleware/bank-files-800.jpg", alt: "The bank files page: a card for each paying bank and a list of every file made, to view or download again", caption: "Each bank’s files, kept", w: 1600, h: 1000 },
+      { src: "assets/img/projects/middleware/to-pay-1600.jpg", small: "assets/img/projects/middleware/to-pay-800.jpg", alt: "A bank’s own space: only the payments sent to it, with the supplier’s account and the store each is paid from", caption: "Each bank sees only its own", w: 1600, h: 1000 },
+      { src: "assets/img/projects/middleware/budget-1600.jpg", small: "assets/img/projects/middleware/budget-800.jpg", alt: "The overview: this week’s budget and what is left, the totals owed and overdue, and what hasn’t been paid", caption: "The budget and what hasn’t been paid", w: 1600, h: 1000 },
+      { src: "assets/img/projects/middleware/owed-1600.jpg", small: "assets/img/projects/middleware/owed-800.jpg", alt: "Insights for the owner: what is still owed by priority and which suppliers are owed the most", caption: "What is owed, at a glance", w: 1600, h: 1000 },
       { src: "assets/img/projects/middleware/payables-1600.jpg", small: "assets/img/projects/middleware/payables-800.jpg", alt: "The payables list with priorities, due dates and status", caption: "Payables by priority and due date", w: 1600, h: 1000 },
       { src: "assets/img/projects/middleware/suppliers-1600.jpg", small: "assets/img/projects/middleware/suppliers-800.jpg", alt: "Suppliers with what is owed and paid, all time", caption: "Suppliers, owed and paid", w: 1600, h: 1000 },
     ],
@@ -187,46 +199,58 @@ window.PROJECTS = [
     title: "OnTrack",
     service: "pos",
     line: "Restaurant POS and inventory",
+    tags: ["POS", "Inventory", "Hospitality"],
     status: "Live",
     builtWith: "Python, SQLite, JavaScript",
     worksOn: "Tablets, phones & laptops",
     accent: "#a6d61f",
     hero: true,
-    summary: "A point-of-sale and inventory system for restaurants and cafés.",
+    summary: "A point-of-sale and inventory system for restaurants and cafés. Every order takes its ingredients off stock the moment it’s sent, the counts show what’s really on the shelf, and only the owner sees the money.",
     sections: [
       {
-        heading: "The floor at a glance",
-        body: "Every table shows its bill and how long it has been open, turning amber at 45 minutes and red at 90. Takeout orders sit alongside, by customer name.",
+        heading: "Your own PIN",
+        body: "Each person taps their role and types their own PIN on a big number pad. Voids, refunds and discounts need a manager’s PIN, and each one is recorded.",
         points: [
-          "Dine-in and takeout orders",
-          "Print bills and move orders between tables",
+          "One log-in per person, so every order and count has a name on it",
+          "Senior citizen and PWD discounts worked out for you",
+          "An approvals log that nobody can edit or delete",
         ],
       },
       {
-        heading: "Order, send, settle",
-        body: "Tap dishes from the menu, send them to the kitchen and settle in cash or QR with the change worked out. Voids and discounts need the manager key.",
+        heading: "Orders that run the stock",
+        body: "Tables turn amber at 45 minutes and red at 90. When an order is sent, each dish’s recipe takes its ingredients off stock straight away, and the kitchen and bar each get their own ticket.",
         points: [
-          "Menu by category, with search",
-          "Senior citizen and PWD discounts",
-          "A shared cashier log-in that asks who’s on shift",
+          "Dine-in, takeout, and orders from a QR code on the table",
+          "Dishes show Sold out when an ingredient runs out",
+          "Orders and cash keep going when the internet drops, and sync when it’s back",
         ],
       },
       {
-        heading: "Stock that keeps itself",
-        body: "Recipes link every dish to its ingredients, so stock goes down as orders go out. Any difference in the counts shows up in the daily report.",
+        heading: "Counts that tell the truth",
+        body: "The day starts with an opening count and ends with a closing count. The cashier counts the cash drawer blind, so nobody can make the count match a number on screen.",
         points: [
-          "Deliveries with prices and receipt photos",
-          "Opening, closing and spot-check counts",
-          "Low and out-of-stock alerts",
+          "Opening, closing and monthly counts, locked once saved",
+          "Expiry dates on the monthly count, and a list of what to use first",
+          "Waste logged with a reason: spilled, expired, damaged, wrong order or remake",
+          "Batches like garlic rice or cookies, tracked by the serving",
         ],
       },
       {
-        heading: "Live numbers for the owner",
-        body: "The Today screen shows sales, cost of goods and net profit as they happen. Profit & costs adds rent, wages and supplier spend for the real net profit.",
+        heading: "Stock comes in through deliveries",
+        body: "Nobody types a stock number. Stock only changes through a delivery, a count, a sale, a batch or waste, and each change is recorded.",
         points: [
-          "Daily reports with CSV export",
-          "Log-ins for CEO, manager, cashier and purchasing",
-          "One system for many restaurants",
+          "Receive a delivery with a photo of the receipt and what each line cost",
+          "Suppliers, with every delivery and the last price paid",
+          "Barcode scanning with the camera or a scanner",
+        ],
+      },
+      {
+        heading: "The money is the owner’s",
+        body: "Sales, costs, profit and what the cash drawer should hold are for the owner only. After closing, the whole day comes to the owner in one summary.",
+        points: [
+          "Daily summary: sales, cash count, voids, waste, low stock and what’s expiring",
+          "Profit and costs, with rent, bills and wages",
+          "One system for many restaurants, each kept separate",
         ],
       },
     ],
@@ -234,12 +258,14 @@ window.PROJECTS = [
     link: "https://pos.onsiteph.com",
     note: "All screens use OnTrack’s made-up demo restaurant.",
     images: [
-      { src: "assets/img/projects/ontrack/tables-1600.jpg", small: "assets/img/projects/ontrack/tables-800.jpg", alt: "OnTrack’s tables screen: the floor colour-coded by time open, open bills and takeout", w: 1600, h: 1000 },
-      { src: "assets/img/projects/ontrack/mobile-780.jpg", alt: "The owner’s Today screen on a phone: sales, net profit and who is on the register", caption: "Today, on the owner’s phone", w: 780, h: 1688 },
-      { src: "assets/img/projects/ontrack/reports-1600.jpg", small: "assets/img/projects/ontrack/reports-800.jpg", alt: "Daily report with sales, profit, voids and what the kitchen used", caption: "The daily report", w: 1600, h: 1000 },
-      { src: "assets/img/projects/ontrack/inventory-1600.jpg", small: "assets/img/projects/ontrack/inventory-800.jpg", alt: "Stock by category with on-hand amounts, par levels and status", caption: "Stock by category", w: 1600, h: 1000 },
-      { src: "assets/img/projects/ontrack/costs-1600.jpg", small: "assets/img/projects/ontrack/costs-800.jpg", alt: "Profit and costs: cost of goods, rent and wages against sales, by day and month", caption: "Profit and costs", w: 1600, h: 1000 },
-      { src: "assets/img/projects/ontrack/menu-1600.jpg", small: "assets/img/projects/ontrack/menu-800.jpg", alt: "Menu and recipes: each dish’s ingredients, price and cost", caption: "Menu and recipes", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/register-1600.jpg", small: "assets/img/projects/ontrack/register-800.jpg", alt: "OnTrack’s register: tables coloured by how long guests have stayed, open bills oldest first, and two QR orders waiting to be accepted", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/pin-phone-780.jpg", alt: "Logging in on a phone: the manager’s PIN pad with two of four numbers typed", caption: "Log in with your own PIN", w: 780, h: 1688 },
+      { src: "assets/img/projects/ontrack/cash-count-1600.jpg", small: "assets/img/projects/ontrack/cash-count-800.jpg", alt: "The cashier’s blind cash count: how many of each bill, adding up to a total, with no expected amount on screen", caption: "A blind count of the cash drawer", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/monthly-count-1600.jpg", small: "assets/img/projects/ontrack/monthly-count-800.jpg", alt: "The month’s full count: every item counted against what was expected, with the earliest expiry date for items that have one", caption: "The monthly count, with expiry dates", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/waste-1600.jpg", small: "assets/img/projects/ontrack/waste-800.jpg", alt: "The owner’s waste report: what waste cost, how many entries and the top reason, then waste by item, by reason and by person", caption: "Waste by item, reason and person", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/approvals-1600.jpg", small: "assets/img/projects/ontrack/approvals-800.jpg", alt: "The approvals log: each void with its table, item, amount, who asked, whose PIN approved it and why", caption: "Every void, approved by PIN", w: 1600, h: 1000 },
+      { src: "assets/img/projects/ontrack/mobile-780.jpg", alt: "The owner’s Today screen on a phone: sales, net profit and orders waiting to be accepted", caption: "Today, on the owner’s phone", w: 780, h: 1688 },
+      { src: "assets/img/projects/ontrack/costs-1600.jpg", small: "assets/img/projects/ontrack/costs-800.jpg", alt: "Profit and costs: cost of goods, rent and wages against sales, day by day", caption: "Profit and costs", w: 1600, h: 1000 },
     ],
   },
   {
